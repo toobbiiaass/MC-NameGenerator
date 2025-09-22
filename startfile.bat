@@ -1,0 +1,24 @@
+@echo off
+setlocal
+
+set PYFILE=genname.py
+
+python --version >nul 2>&1
+IF ERRORLEVEL 1 (
+    echo Python not installed
+    pause
+    exit /b
+)
+
+python -m pip install requests
+
+IF NOT EXIST "%PYFILE%" (
+    echo Die Datei %PYFILE% wurde nicht gefunden!
+    pause
+    exit /b
+)
+
+echo Starte %PYFILE%...
+python "%PYFILE%"
+
+pause
